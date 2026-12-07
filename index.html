@@ -43,6 +43,16 @@
       details.collapsible[open] > summary { margin-bottom: 8px; }
       details.help { margin-top: 4px; }
       details.help > summary { cursor: pointer; width: max-content; }
+      /* ⓘ icon + popover (src/ui/help.ts, round 9 spec 2). Max width 320 px is a display choice. The popover is absolute so it never changes the card height. */
+      .info { position: relative; display: inline-block; }
+      .info-btn { border: 1px solid #9aa5b1; background: #fff; color: #52606d; border-radius: 50%; width: 18px; height: 18px; padding: 0; font-size: 12px; line-height: 16px; cursor: pointer; margin-left: 4px; }
+      .info-pop { position: absolute; left: 0; top: 100%; z-index: 20; max-width: min(320px, calc(100vw - 24px)); width: max-content; background: #fff; border: 1px solid #9aa5b1; border-radius: 6px; padding: 6px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); white-space: normal; }
+      .info-pop.info-pop-right { left: auto; right: 0; } /* icon in the right half of the screen: the popover opens leftwards */
+      .info-pop[hidden] { display: none; }
+      .info.info-inline { display: block; }
+      .info.info-inline .info-pop, .info.info-inline .info-pop[hidden] { display: block; position: static; max-width: none; width: auto; border: 0; box-shadow: none; padding: 2px 0; }
+      .info.info-inline .info-btn { display: none; }
+      .help-switch { display: inline-flex; align-items: center; gap: 4px; margin: 0 8px; font-size: 12px; }
       .row { display: flex; gap: 12px; flex-wrap: wrap; }
       .row > div { flex: 1; min-width: 120px; }
       label { display: block; font-size: 12px; color: #52606d; margin-bottom: 2px; }
@@ -110,9 +120,15 @@
       .chart-block:fullscreen .plot-host, .chart-block.fs-fallback .plot-host { height: calc(100vh - 170px) !important; min-height: 300px; }
       @supports (height: 100dvh) { .chart-block:fullscreen .plot-host, .chart-block.fs-fallback .plot-host { height: calc(100dvh - 170px) !important; } }
       @media print { .fs-row, .scale-bar { display: none; } }
+      /* Result sub-tabs (src/ui/subTabs.ts): the bar wraps on a narrow screen (no sideways scroll). */
+      .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      .subtab-btn { padding: 4px 12px; border: 1px solid #9aa5b1; border-radius: 6px; background: #fff; cursor: pointer; font-size: 13px; }
+      .subtab-btn.on { background: #1b4f8a; color: #fff; border-color: #1b4f8a; }
+      .subtab-panel { min-width: 0; }
+      @media print { .subtabs { display: none !important; } .subtab-panel[hidden] { display: block !important; } }
       .step-on { background: #1b4f8a; color: #fff; }
     </style>
-    <script type="module" crossorigin src="./assets/index-ofmMBCa7.js"></script>
+    <script type="module" crossorigin src="./assets/index-CUNALcOU.js"></script>
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="app"></div>
