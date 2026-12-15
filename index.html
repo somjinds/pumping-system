@@ -6,8 +6,9 @@
     <meta name="theme-color" content="#12395b" />
     <title>PumpingSystem</title>
     <style>
-      body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; margin: 0; background: #f4f6f8; color: #1f2933; }
+      body { font-family: "IBM Plex Sans Thai", system-ui, "Segoe UI", Tahoma, sans-serif; margin: 0; background: #f4f6f8; color: #1f2933; }
       header { background: #12395b; color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      header label, header .help-switch { color: #fff; /* WCAG 4.5:1 (round 10 R1): 11.9:1 on #12395b */ }
       header h1 { font-size: 18px; margin: 0; }
       header .app-fs { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       header .app-fs-btn { font-size: 13px; padding: 4px 10px; background: transparent; color: #fff; border-color: #c3d1e0; }
@@ -52,24 +53,25 @@
       .info.info-inline { display: block; }
       .info.info-inline .info-pop, .info.info-inline .info-pop[hidden] { display: block; position: static; max-width: none; width: auto; border: 0; box-shadow: none; padding: 2px 0; }
       .info.info-inline .info-btn { display: none; }
-      .help-switch { display: inline-flex; align-items: center; gap: 4px; margin: 0 8px; font-size: 12px; }
+      .help-switch { display: inline-flex; align-items: center; gap: 4px; margin: 0 8px; font-size: 13px; }
       .row { display: flex; gap: 12px; flex-wrap: wrap; }
       .row > div { flex: 1; min-width: 120px; }
-      label { display: block; font-size: 12px; color: #52606d; margin-bottom: 2px; }
+      label { display: block; font-size: 13px; color: #52606d; margin-bottom: 2px; }
       input, select, textarea { font: inherit; padding: 4px 6px; box-sizing: border-box; }
       .row input, .row select { width: 100%; }
       textarea { width: 100%; }
-      table { border-collapse: collapse; width: 100%; font-size: 13px; }
+      table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+      td.num, th.num { text-align: right; }
       td, th { padding: 3px 6px; border-bottom: 1px solid #eef0f2; text-align: left; }
       td input { width: 100%; }
       .btn { padding: 6px 12px; border: 1px solid #9aa5b1; border-radius: 4px; background: #fff; cursor: pointer; }
       .btn.ok { background: #1b7a3d; color: #fff; border-color: #1b7a3d; }
       .btn.warn { background: #b45309; color: #fff; border-color: #b45309; }
       .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-      .badge { padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+      .badge { padding: 1px 8px; border-radius: 10px; font-size: 13px; }
       .b-ok { background: #d9f2e1; color: #14532d; }
       .b-warn { background: #fde8c8; color: #7c3a00; }
-      .small { font-size: 12px; color: #627d98; }
+      .small { font-size: 13px; color: #52606d; }
       header .small { color: #c3d1e0; }
       .msg-bad { color: #9b1c1c; font-size: 13px; }
       /* Read-out strip under the sticky charts. min-height = 2 lines (display choice, spec 2.3) so the chart column does not jump. */
@@ -84,7 +86,7 @@
       .modal { background: #fff; max-width: 980px; margin: 0 auto; border-radius: 8px; padding: 16px; }
       .modal h2 { font-size: 15px; margin: 0 0 8px; }
       .steps { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-      .step { padding: 2px 10px; border-radius: 10px; background: #eef0f2; font-size: 12px; color: #52606d; }
+      .step { padding: 2px 10px; border-radius: 10px; background: #eef0f2; font-size: 13px; color: #52606d; }
       .export-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
       /* Print / "Save as PDF": only the open tab (the other tabs are display:none), without controls. */
       @media print {
@@ -104,16 +106,17 @@
       .spin-btns { flex: none; }
       .row > div:has(> .spin) { flex: 0 1 auto; }
       .spin-btns { display: flex; flex-direction: column; gap: 1px; }
-      .spin-btn { flex: 1 1 0; width: 20px; min-height: 0; padding: 0; border: 1px solid #9aa5b1; border-radius: 3px; background: #fff; cursor: pointer; font-size: 8px; line-height: 1; touch-action: manipulation; user-select: none; }
+      .spin-btn { flex: 1 1 0; width: 20px; min-height: 0; padding: 0; border: 1px solid #9aa5b1; border-radius: 3px; background: #fff; cursor: pointer; font-size: 11px; /* display choice (round 10 R4) */ line-height: 1; touch-action: manipulation; user-select: none; }
       @media (pointer: coarse) {
         .spin-btns { flex-direction: row; gap: 2px; }
-        .spin-btn { width: 32px; min-height: 32px; font-size: 12px; border-radius: 4px; }
+        .spin-btn { width: 32px; min-height: 32px; font-size: 14px; /* display choice (round 10 R4) */ border-radius: 4px; }
       }
       .spin-btn:active { background: #e4e7eb; }
       .spin-btn:disabled { opacity: 0.4; cursor: default; }
       /* Full screen for a chart block (src/ui/fullscreen.ts). Drawing choices: the plot gets the viewport height minus
          ~170 px for the button row, export buttons and scale boxes (min 300 px); !important beats the inline height. */
-      .fs-row { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+      .fs-row { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+      .fs-row .export-bar { margin: 0 }
       .fs-btn { min-height: 32px; }
       .chart-block:fullscreen, .chart-block.fs-fallback { background: #f4f6f8; padding: 12px; overflow: auto; box-sizing: border-box; }
       .chart-block.fs-fallback { position: fixed; inset: 0; z-index: 40; }
@@ -128,7 +131,8 @@
       @media print { .subtabs { display: none !important; } .subtab-panel[hidden] { display: block !important; } }
       .step-on { background: #1b4f8a; color: #fff; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CUNALcOU.js"></script>
+    <script type="module" crossorigin src="./assets/index-gCm7T2DL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-jYYeIzCJ.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="app"></div>
